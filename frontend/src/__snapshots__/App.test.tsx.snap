@@ -340,6 +340,7 @@ exports[`App snapshots renders the /accessibility-statement page correctly 1`] =
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -350,6 +351,7 @@ exports[`App snapshots renders the /accessibility-statement page correctly 1`] =
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -360,6 +362,7 @@ exports[`App snapshots renders the /accessibility-statement page correctly 1`] =
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -370,6 +373,7 @@ exports[`App snapshots renders the /accessibility-statement page correctly 1`] =
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -706,6 +710,7 @@ exports[`App snapshots renders the /contact-us page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -716,6 +721,7 @@ exports[`App snapshots renders the /contact-us page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -726,6 +732,7 @@ exports[`App snapshots renders the /contact-us page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -736,6 +743,7 @@ exports[`App snapshots renders the /contact-us page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -1114,6 +1122,7 @@ exports[`App snapshots renders the /cookie-page page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -1124,6 +1133,7 @@ exports[`App snapshots renders the /cookie-page page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -1134,6 +1144,7 @@ exports[`App snapshots renders the /cookie-page page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -1144,6 +1155,7 @@ exports[`App snapshots renders the /cookie-page page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -1490,6 +1502,7 @@ exports[`App snapshots renders the /find-registered-services page correctly 1`] 
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -1500,6 +1513,7 @@ exports[`App snapshots renders the /find-registered-services page correctly 1`] 
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -1510,6 +1524,7 @@ exports[`App snapshots renders the /find-registered-services page correctly 1`] 
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -1520,6 +1535,7 @@ exports[`App snapshots renders the /find-registered-services page correctly 1`] 
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -1742,12 +1758,14 @@ exports[`App snapshots renders the /home-options page correctly 1`] = `
           </h1>
           <a
             class="govuk-link govuk-heading-m govuk-!-margin-bottom-7"
+            data-discover="true"
             href="/find-registered-services"
           >
             Find registered services
           </a>
           <a
             class="govuk-link govuk-heading-m govuk-!-margin-bottom-7"
+            data-discover="true"
             href="/login"
           >
             Login to publish registrations
@@ -1838,6 +1856,7 @@ exports[`App snapshots renders the /home-options page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -1848,6 +1867,7 @@ exports[`App snapshots renders the /home-options page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -1858,6 +1878,7 @@ exports[`App snapshots renders the /home-options page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -1868,6 +1889,7 @@ exports[`App snapshots renders the /home-options page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -2196,6 +2218,7 @@ exports[`App snapshots renders the /login page correctly 1`] = `
           <p>
             If you are having problems, please contact the Publish devolved bus registration data service team via this link: 
             <a
+              data-discover="true"
               href="/contact-us"
             >
               Contact us
@@ -2287,6 +2310,7 @@ exports[`App snapshots renders the /login page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -2297,6 +2321,7 @@ exports[`App snapshots renders the /login page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -2307,6 +2332,7 @@ exports[`App snapshots renders the /login page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -2317,6 +2343,7 @@ exports[`App snapshots renders the /login page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -2858,6 +2885,7 @@ exports[`App snapshots renders the /privacy-statement page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -2868,6 +2896,7 @@ exports[`App snapshots renders the /privacy-statement page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -2878,6 +2907,7 @@ exports[`App snapshots renders the /privacy-statement page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -2888,6 +2918,7 @@ exports[`App snapshots renders the /privacy-statement page correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
@@ -3145,6 +3176,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
           <div>
             <a
               class="govuk-button govuk-button--start"
+              data-discover="true"
               data-module="govuk-button"
               href="/home-options"
             >
@@ -3174,6 +3206,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
             <p>
               If you are having problems, please contact the Publish devolved bus registration data service team via this link: 
               <a
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact us
@@ -3266,6 +3299,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/privacy-statement"
               >
                 Privacy
@@ -3276,6 +3310,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/cookie-page"
               >
                 Cookies
@@ -3286,6 +3321,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/accessibility-statement"
               >
                 Accessibility statement
@@ -3296,6 +3332,7 @@ exports[`App snapshots renders the home page (/) correctly 1`] = `
             >
               <a
                 class="govuk-footer__link"
+                data-discover="true"
                 href="/contact-us"
               >
                 Contact
