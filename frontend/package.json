@@ -53,6 +53,11 @@
       "react-app/jest"
     ]
   },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.2%",
@@ -85,6 +90,7 @@
     "postcss": "$postcss",
     "serialize-javascript": "^7.1.4",
     "svgo": "^2.8.4",
-    "underscore": "^1.13.8"
+    "underscore": "^1.13.8",
+    "websocket-driver": "0.8.3"
   }
 }

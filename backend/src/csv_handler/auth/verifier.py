@@ -1,4 +1,7 @@
-import cognitojwt
+from functools import lru_cache
+
+import jwt
+from jwt import PyJWKClient
 
 from central_config import AWS_REGION, USERPOOL_ID, APP_CLIENT_ID
 from fastapi import Depends, HTTPException, Request, Security, status
@@ -7,6 +10,15 @@ from typing import Tuple
 from utils.exceptions import RegionIsNotSet, UserPoolIdIsNotSet, AppClientIdIsNotSet
 from utils.logger import log
 from utils.pydant_model import AuthenticatedEntity
+
+
+@lru_cache(maxsize=32)
+def _cognito_jwks_client(region: str, userpool_id: str) -> PyJWKClient:
+    jwks_url = (
+        f"https://cognito-idp.{region}.amazonaws.com/"
+        f"{userpool_id}/.well-known/jwks.json"
+    )
+    return PyJWKClient(jwks_url)
 
 
 class CustomHTTPBearer(HTTPBearer):
@@ -29,7 +41,7 @@ class CustomHTTPBearer(HTTPBearer):
 
 class TokenVerifier:
     """
-    Class to verify tokens using Cognito JWT library.
+    Class to verify tokens issued by Amazon Cognito.
     """
 
     def __init__(self, token: str):
@@ -59,21 +71,29 @@ class TokenVerifier:
 
     def verify_token(self):
         """
-        Verify the token using Cognito JWT library.
+        Verify the token against the Cognito user pool's signing keys.
 
         Returns:
             bool: True if the token is valid, False otherwise.
         """
+        self.claims = None
         try:
-            self.claims = None
-            self.claims: dict = cognitojwt.decode(
+            issuer = (
+                f"https://cognito-idp.{self.REGION}.amazonaws.com/"
+                f"{self.USERPOOL_ID}"
+            )
+            signing_key = _cognito_jwks_client(
+                self.REGION, self.USERPOOL_ID
+            ).get_signing_key_from_jwt(self.token)
+            self.claims: dict = jwt.decode(
                 self.token,
-                self.REGION,
-                self.USERPOOL_ID,
-                # app_client_id=self.APP_CLIENT_ID,
+                signing_key.key,
+                algorithms=["RS256"],
+                issuer=issuer,
+                options={"verify_aud": False},
             )
             return True
-        except Exception:
+        except jwt.PyJWTError:
             return False
 
 

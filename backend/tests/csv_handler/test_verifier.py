@@ -2,27 +2,37 @@ from unittest.mock import MagicMock, patch
 from auth.verifier import TokenVerifier, token_verifier
 import pytest
 from utils.exceptions import AppClientIdIsNotSet, RegionIsNotSet, UserPoolIdIsNotSet
-from cognitojwt import CognitoJWTException
+import jwt
 from fastapi import HTTPException
 
 
 @patch("auth.verifier.AWS_REGION", "test_region")
 @patch("auth.verifier.USERPOOL_ID", "test_userpool_id")
 @patch("auth.verifier.APP_CLIENT_ID", "test_app_client_id")
-@patch("cognitojwt.decode")
-def test_verify_token_valid_token(mock_cognitojwt_decode):
-    # Create a valid token
-    token = "valid_token"
-    # Create an instance of TokenVerifier
-    verifier = TokenVerifier(token)
-    verifier.verify_token()
-    # mock_cognitojwt_decode.return_value = {"sub": "1234"}
-    # assert verifier.token == "valid_token"
-    mock_cognitojwt_decode.assert_called_once_with(
+def test_verify_token_valid_token():
+    jwks_client = MagicMock()
+    jwks_client.get_signing_key_from_jwt.return_value.key = "public_key"
+
+    with (
+        patch("auth.verifier._cognito_jwks_client", return_value=jwks_client),
+        patch(
+            "auth.verifier.jwt.decode",
+            return_value={"sub": "1234"},
+        ) as decode,
+    ):
+        verifier = TokenVerifier("valid_token")
+
+        assert verifier.verify_token() is True
+        assert verifier.claims == {"sub": "1234"}
+
+    decode.assert_called_once_with(
         "valid_token",
-        "test_region",
-        "test_userpool_id",
+        "public_key",
+        algorithms=["RS256"],
+        issuer="https://cognito-idp.test_region.amazonaws.com/test_userpool_id",
+        options={"verify_aud": False},
     )
+    jwks_client.get_signing_key_from_jwt.assert_called_once_with("valid_token")
 
 
 @patch("auth.verifier.APP_CLIENT_ID", "APP_CLIENT_ID is not set")
@@ -52,20 +62,19 @@ def test_verify_token_missing_region():
 @patch("auth.verifier.AWS_REGION", "test_region")
 @patch("auth.verifier.USERPOOL_ID", "test_userpool_id")
 @patch("auth.verifier.APP_CLIENT_ID", "test_app_client_id")
-@patch("cognitojwt.decode")
-def test_verify_token_invalid_token(mock_cognitojwt_decode):
-    # mock_cognitojwt_decode.side_effect = Exception("Invalid token")
-    # Create an invalid token
-    token = "invalid_token"
-    # Create an instance of TokenVerifier
-    verifier = TokenVerifier(token)
-    # verifier.verify_token() is False
-    # mock_console_log.assert_called_once_with(CognitoJWTException('Invalid token'))
-    mock_cognitojwt_decode.side_effect = CognitoJWTException("Invalid token")
-    assert verifier.verify_token() is False
-
-    mock_cognitojwt_decode.side_effect = Exception("Invalid token")
-    assert verifier.verify_token() is False
+def test_verify_token_invalid_token():
+    jwks_client = MagicMock()
+    jwks_client.get_signing_key_from_jwt.return_value.key = "public_key"
+    with (
+        patch("auth.verifier._cognito_jwks_client", return_value=jwks_client),
+        patch(
+            "auth.verifier.jwt.decode",
+            side_effect=jwt.InvalidTokenError("Invalid token"),
+        ),
+    ):
+        verifier = TokenVerifier("invalid_token")
+        assert verifier.verify_token() is False
+        assert verifier.claims is None
 
 
 @patch("auth.verifier.log.debug")
