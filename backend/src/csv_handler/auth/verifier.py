@@ -76,6 +76,7 @@ class TokenVerifier:
         Returns:
             bool: True if the token is valid, False otherwise.
         """
+        self.claims = None
         try:
             issuer = (
                 f"https://cognito-idp.{self.REGION}.amazonaws.com/"
@@ -89,6 +90,7 @@ class TokenVerifier:
                 signing_key.key,
                 algorithms=["RS256"],
                 issuer=issuer,
+                options={"verify_aud": False},
             )
             return True
         except jwt.PyJWTError:

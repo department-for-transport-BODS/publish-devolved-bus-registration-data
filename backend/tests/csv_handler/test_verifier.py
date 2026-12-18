@@ -30,6 +30,7 @@ def test_verify_token_valid_token():
         "public_key",
         algorithms=["RS256"],
         issuer="https://cognito-idp.test_region.amazonaws.com/test_userpool_id",
+        options={"verify_aud": False},
     )
     jwks_client.get_signing_key_from_jwt.assert_called_once_with("valid_token")
 
@@ -73,6 +74,7 @@ def test_verify_token_invalid_token():
     ):
         verifier = TokenVerifier("invalid_token")
         assert verifier.verify_token() is False
+        assert verifier.claims is None
 
 
 @patch("auth.verifier.log.debug")
