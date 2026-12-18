@@ -91,8 +91,6 @@
     "serialize-javascript": "^7.1.4",
     "svgo": "^2.8.4",
     "underscore": "^1.13.8",
-    "webpack-dev-middleware": "7.4.6",
-    "webpack-dev-server": "5.2.7",
     "websocket-driver": "0.8.3"
   }
 }
